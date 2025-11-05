@@ -15,7 +15,7 @@ class LocalizationServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(
-            __DIR__.'/config/localization.php',
+            __DIR__.'/../config/localization.php',
             'localization'
         );
 
@@ -47,7 +47,7 @@ class LocalizationServiceProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->publishes([
-                __DIR__.'/config/localization.php' => config_path('localization.php'),
+                __DIR__.'/../config/localization.php' => config_path('localization.php'),
             ], 'localization-config');
         }
     }
