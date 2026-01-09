@@ -66,14 +66,14 @@ use Mikemenard\Localization\Middleware\Localize;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->web(append: [
+        $middleware->web(prepend: [
             Localize::class,
         ]);
     })
     // ...
 ```
 
-**Important:** Use `$middleware->web()` instead of `$middleware->append()`.
+**Important:** Use `prepend` instead of `append` to ensure the Localize middleware runs before other middleware (like authentication). This ensures that `URL::defaults()` is set before any route generation occurs, making locale parameters automatically available for auth redirects and other middleware that generate URLs.
 
 ### 2. Define Your Locales
 
